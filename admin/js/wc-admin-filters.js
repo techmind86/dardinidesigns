@@ -16,6 +16,16 @@ function loadProducts() {
     formData.append('min_price', minPrice ? minPrice.value : '');
     formData.append('max_price', maxPrice ? maxPrice.value : '');
 
+    // Keep AJAX results scoped to the currently selected product tab.
+    const productGroup = document.querySelector(
+        '#filterForm input[name="product_group"], input[name="product_group"]'
+    );
+
+    formData.append(
+        'product_group',
+        productGroup ? productGroup.value : 'slab-products'
+    );
+
     // Keep the current page parameter if another script defines it.
     if (typeof window.currentPage !== 'undefined') {
         formData.append('page', window.currentPage);
