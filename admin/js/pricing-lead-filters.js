@@ -1,3 +1,4 @@
+
 /*
 |--------------------------------------------------------------------------
 | TOGGLE FILTERS
@@ -69,14 +70,10 @@ jQuery(document).ready(function ($) {
             .val()
             .toLowerCase();
 
-        const emailVerified = $('#filterEmailVerified')
-            .is(':checked');
-
-        const phoneVerified = $('#filterPhoneVerified')
-            .is(':checked');
+        const emailVerified = $('#filterEmailVerified').is(':checked');
+        const phoneVerified = $('#filterPhoneVerified').is(':checked');
 
         const dateFrom = $('#dateFrom').val();
-
         const dateTo = $('#dateTo').val();
 
         const leads = Array.isArray(window.pricingLeads)
@@ -85,21 +82,11 @@ jQuery(document).ready(function ($) {
 
         let visibleCount = 0;
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | FILTER EXISTING LEAD ROWS
-        |--------------------------------------------------------------------------
-        */
-
         $('tbody tr[data-lead-id]').each(function () {
 
             const row = $(this);
 
-            const leadID = parseInt(
-                row.attr('data-lead-id'),
-                10
-            );
+            const leadID = parseInt(row.attr('data-lead-id'), 10);
 
             const lead = leads.find(function (item) {
                 return parseInt(item.id, 10) === leadID;
@@ -110,53 +97,21 @@ jQuery(document).ready(function ($) {
                 return;
             }
 
-
-            /*
-            |--------------------------------------------------------------------------
-            | LEAD DATA
-            |--------------------------------------------------------------------------
-            */
-
-            const name = String(
-                lead.name || ''
-            ).toLowerCase();
-
-            const email = String(
-                lead.email || ''
-            ).toLowerCase();
-
-            const phone = String(
-                lead.phone || ''
-            ).toLowerCase();
-
-            const company = String(
-                lead.company_name || ''
-            ).toLowerCase();
-
-            const type = String(
-                lead.customer_type || ''
-            ).toLowerCase();
-
-            const status = String(
-                lead.approval_status || ''
-            ).toLowerCase();
+            const name = String(lead.name || '').toLowerCase();
+            const email = String(lead.email || '').toLowerCase();
+            const phone = String(lead.phone || '').toLowerCase();
+            const company = String(lead.company_name || '').toLowerCase();
+            const type = String(lead.customer_type || '').toLowerCase();
+            const status = String(lead.approval_status || '').toLowerCase();
 
             const emailStatus = lead.email_verified;
-
             const phoneStatus = lead.phone_verified;
 
-            const rowDate = String(
-                lead.created_at || ''
-            ).substring(0, 10);
+            const rowDate = String(lead.created_at || '').substring(0, 10);
 
             let match = true;
 
-
-            /*
-            |--------------------------------------------------------------------------
-            | SEARCH
-            |--------------------------------------------------------------------------
-            */
+            // SEARCH
 
             if (search) {
 
@@ -171,40 +126,19 @@ jQuery(document).ready(function ($) {
                 }
             }
 
+            // CUSTOMER TYPE
 
-            /*
-            |--------------------------------------------------------------------------
-            | CUSTOMER TYPE
-            |--------------------------------------------------------------------------
-            */
-
-            if (
-                customerType &&
-                type !== customerType
-            ) {
+            if (customerType && type !== customerType) {
                 match = false;
             }
 
+            // TRADE STATUS
 
-            /*
-            |--------------------------------------------------------------------------
-            | TRADE STATUS
-            |--------------------------------------------------------------------------
-            */
-
-            if (
-                tradeStatus &&
-                status !== tradeStatus
-            ) {
+            if (tradeStatus && status !== tradeStatus) {
                 match = false;
             }
 
-
-            /*
-            |--------------------------------------------------------------------------
-            | EMAIL VERIFIED
-            |--------------------------------------------------------------------------
-            */
+            // EMAIL VERIFIED
 
             if (emailVerified) {
 
@@ -220,12 +154,7 @@ jQuery(document).ready(function ($) {
                 }
             }
 
-
-            /*
-            |--------------------------------------------------------------------------
-            | PHONE VERIFIED
-            |--------------------------------------------------------------------------
-            */
+            // PHONE VERIFIED
 
             if (phoneVerified) {
 
@@ -241,40 +170,19 @@ jQuery(document).ready(function ($) {
                 }
             }
 
+            // DATE FROM
 
-            /*
-            |--------------------------------------------------------------------------
-            | DATE FROM
-            |--------------------------------------------------------------------------
-            */
-
-            if (
-                dateFrom &&
-                rowDate < dateFrom
-            ) {
+            if (dateFrom && rowDate < dateFrom) {
                 match = false;
             }
 
+            // DATE TO
 
-            /*
-            |--------------------------------------------------------------------------
-            | DATE TO
-            |--------------------------------------------------------------------------
-            */
-
-            if (
-                dateTo &&
-                rowDate > dateTo
-            ) {
+            if (dateTo && rowDate > dateTo) {
                 match = false;
             }
 
-
-            /*
-            |--------------------------------------------------------------------------
-            | SHOW / HIDE
-            |--------------------------------------------------------------------------
-            */
+            // SHOW / HIDE
 
             if (match) {
                 row.show();
@@ -285,12 +193,7 @@ jQuery(document).ready(function ($) {
 
         });
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | UPDATE COUNT
-        |--------------------------------------------------------------------------
-        */
+        // UPDATE COUNT
 
         $('#recordCount').text(
             'Showing ' +
@@ -344,17 +247,13 @@ jQuery(document).ready(function ($) {
             $('#filterCustomerType').val('');
             $('#filterTradeStatus').val('');
 
-            $('#filterEmailVerified')
-                .prop('checked', false);
-
-            $('#filterPhoneVerified')
-                .prop('checked', false);
+            $('#filterEmailVerified').prop('checked', false);
+            $('#filterPhoneVerified').prop('checked', false);
 
             $('#dateFrom').val('');
             $('#dateTo').val('');
 
-            $('.stat-card[data-stat]')
-                .removeClass('active');
+            $('.stat-card[data-stat]').removeClass('active');
 
             applyPricingLeadFilters();
 
@@ -377,28 +276,19 @@ jQuery(document).ready(function ($) {
 
             const stat = $(this).attr('data-stat');
 
-
-            /*
-            | Clear filters
-            */
+            // CLEAR FILTERS
 
             $('#searchLeads').val('');
             $('#filterCustomerType').val('');
             $('#filterTradeStatus').val('');
 
-            $('#filterEmailVerified')
-                .prop('checked', false);
-
-            $('#filterPhoneVerified')
-                .prop('checked', false);
+            $('#filterEmailVerified').prop('checked', false);
+            $('#filterPhoneVerified').prop('checked', false);
 
             $('#dateFrom').val('');
             $('#dateTo').val('');
 
-
-            /*
-            | Apply stat filter
-            */
+            // APPLY STAT FILTER
 
             switch (stat) {
 
@@ -406,59 +296,34 @@ jQuery(document).ready(function ($) {
                     break;
 
                 case 'email-verified':
-
-                    $('#filterEmailVerified')
-                        .prop('checked', true);
-
+                    $('#filterEmailVerified').prop('checked', true);
                     break;
 
                 case 'phone-verified':
-
-                    $('#filterPhoneVerified')
-                        .prop('checked', true);
-
+                    $('#filterPhoneVerified').prop('checked', true);
                     break;
 
                 case 'homeowners':
-
-                    $('#filterCustomerType')
-                        .val('homeowner');
-
+                    $('#filterCustomerType').val('homeowner');
                     break;
 
                 case 'trade-professionals':
-
-                    $('#filterCustomerType')
-                        .val('trade');
-
+                    $('#filterCustomerType').val('trade');
                     break;
 
                 case 'pending-trade-approval':
 
-                    $('#filterCustomerType')
-                        .val('trade');
-
-                    $('#filterTradeStatus')
-                        .val('pending');
+                    $('#filterCustomerType').val('trade');
+                    $('#filterTradeStatus').val('pending');
 
                     break;
             }
 
+            // ACTIVE CARD
 
-            /*
-            | Active card
-            */
+            $('.stat-card[data-stat]').removeClass('active');
 
-            $('.stat-card[data-stat]')
-                .removeClass('active');
-
-            $(this)
-                .addClass('active');
-
-
-            /*
-            | Apply
-            */
+            $(this).addClass('active');
 
             applyPricingLeadFilters();
 
@@ -486,13 +351,8 @@ jQuery(document).ready(function ($) {
 
     function loadContactEntries() {
 
-        const search = $('#contactSearch')
-            .val()
-            .trim();
-
-        const status = $('#contactStatus')
-            .val();
-
+        const search = $('#contactSearch').val().trim();
+        const status = $('#contactStatus').val();
 
         $.ajax({
 
@@ -507,7 +367,6 @@ jQuery(document).ready(function ($) {
                 status: status
             },
 
-
             beforeSend: function () {
 
                 $('#contactEntriesBody').html(`
@@ -521,7 +380,6 @@ jQuery(document).ready(function ($) {
 
             },
 
-
             success: function (response) {
 
                 console.log(
@@ -529,11 +387,7 @@ jQuery(document).ready(function ($) {
                     response
                 );
 
-
-                if (
-                    !response ||
-                    !response.success
-                ) {
+                if (!response || !response.success) {
 
                     $('#contactEntriesBody').html(`
                         <tr>
@@ -553,17 +407,11 @@ jQuery(document).ready(function ($) {
                     return;
                 }
 
+                renderContactEntries(response.entries);
 
-                renderContactEntries(
-                    response.entries
-                );
-
-
-                $('#contactResultCount')
-                    .text(response.count);
+                $('#contactResultCount').text(response.count);
 
             },
-
 
             error: function (xhr, status, error) {
 
@@ -576,7 +424,6 @@ jQuery(document).ready(function ($) {
                     'Server response:',
                     xhr.responseText
                 );
-
 
                 $('#contactEntriesBody').html(`
                     <tr>
@@ -608,11 +455,7 @@ jQuery(document).ready(function ($) {
 
         tbody.empty();
 
-
-        if (
-            !Array.isArray(entries) ||
-            entries.length === 0
-        ) {
+        if (!Array.isArray(entries) || entries.length === 0) {
 
             tbody.html(`
                 <tr>
@@ -626,15 +469,23 @@ jQuery(document).ready(function ($) {
             return;
         }
 
-
         entries.forEach(function (entry) {
 
             const date = String(
                 entry.created_at || ''
             ).substring(0, 19);
 
-            const status = entry.status || 'new';
+            // NORMALIZE STATUS
 
+            const status = String(
+                entry.status || 'new'
+            ).toLowerCase().trim();
+
+            // ASSIGN STATUS CLASS
+
+            const statusClass = status === 'read'
+                ? 'read'
+                : 'new';
 
             const row = `
                 <tr data-contact-id="${entry.id}">
@@ -660,8 +511,8 @@ jQuery(document).ready(function ($) {
                     </td>
 
                     <td>
-                        <span class="contact-status">
-                            ${escapeContactHtml(status)}
+                        <span class="contact-status ${statusClass}">
+                            ${escapeContactHtml(status.toUpperCase())}
                         </span>
                     </td>
 
@@ -714,16 +565,13 @@ jQuery(document).ready(function ($) {
         '#contactSearch',
         function () {
 
-            clearTimeout(
-                contactSearchTimer
-            );
+            clearTimeout(contactSearchTimer);
 
-            contactSearchTimer =
-                setTimeout(function () {
+            contactSearchTimer = setTimeout(function () {
 
-                    loadContactEntries();
+                loadContactEntries();
 
-                }, 300);
+            }, 300);
 
         }
     );
@@ -760,7 +608,6 @@ jQuery(document).ready(function ($) {
             e.preventDefault();
 
             $('#contactSearch').val('');
-
             $('#contactStatus').val('');
 
             loadContactEntries();
@@ -782,28 +629,18 @@ jQuery(document).ready(function ($) {
 
             e.preventDefault();
 
-            const contactId =
-                $(this).attr('data-contact-id');
+            const contactId = $(this).attr('data-contact-id');
 
-
-            console.log(
-                'Contact ID:',
-                contactId
-            );
-
+            console.log('Contact ID:', contactId);
 
             if (!contactId) {
 
-                alert(
-                    'Contact ID is missing.'
-                );
+                alert('Contact ID is missing.');
 
                 return;
             }
 
-
             $('#contactModal').show();
-
 
             $.ajax({
 
@@ -817,19 +654,11 @@ jQuery(document).ready(function ($) {
                     id: contactId
                 },
 
-
                 success: function (response) {
 
-                    console.log(
-                        'View response:',
-                        response
-                    );
+                    console.log('View response:', response);
 
-
-                    if (
-                        !response.success ||
-                        !response.entry
-                    ) {
+                    if (!response.success || !response.entry) {
 
                         alert(
                             response.message ||
@@ -839,93 +668,55 @@ jQuery(document).ready(function ($) {
                         return;
                     }
 
+                    const entry = response.entry;
 
-                    const entry =
-                        response.entry;
+                    console.log('Entry data:', entry);
 
+                    $('#contactName').text(entry.name || 'N/A');
 
-                    console.log(
-                        'Entry data:',
-                        entry
+                    $('#contactEmail').text(entry.email || 'N/A');
+
+                    $('#contactPhone').text(entry.phone || 'N/A');
+
+                    $('#contactSubject').text(entry.subject || 'N/A');
+
+                    $('#contactDetailStatus').text(entry.status || 'N/A');
+
+                    $('#contactDate').text(
+                        entry.created_at
+                            ? String(entry.created_at).substring(0, 19)
+                            : 'N/A'
                     );
 
-
-                    $('#contactName')
-                        .text(
-                            entry.name || 'N/A'
-                        );
-
-
-                    $('#contactEmail')
-                        .text(
-                            entry.email || 'N/A'
-                        );
-
-
-                    $('#contactPhone')
-                        .text(
-                            entry.phone || 'N/A'
-                        );
-
-
-                    $('#contactSubject')
-                        .text(
-                            entry.subject || 'N/A'
-                        );
-
-
-                    $('#contactDetailStatus')
-                        .text(
-                            entry.status || 'N/A'
-                        );
-
-
-                    $('#contactDate')
-                        .text(
-                            entry.created_at
-                                ? String(
-                                    entry.created_at
-                                ).substring(0, 19)
-                                : 'N/A'
-                        );
-
-
-                    $('#contactMessage')
-                        .text(
-                            entry.message ||
-                            'No message'
-                        );
+                    $('#contactMessage').text(
+                        entry.message || 'No message'
+                    );
 
 
                     /*
                     |--------------------------------------------------------------------------
-                    | UPDATE STATUS IN TABLE
+                    | STORE CONTACT ID AND STATUS
                     |--------------------------------------------------------------------------
                     |
-                    | NEW -> READ
+                    | The view API marks the entry as READ.
+                    | Store its ID and returned status so that the
+                    | table badge can update when the popup closes.
                     |
                     */
 
-                    if (
-                        String(entry.status)
-                            .toLowerCase() === 'read'
-                    ) {
+                    const currentStatus = String(
+                        entry.status || 'new'
+                    ).toLowerCase().trim();
 
-                        const row = $(
-                            '#contactEntriesBody tr[data-contact-id="' +
-                            entry.id +
-                            '"]'
-                        );
+                    $('#contactModal').data(
+                        'contact-id',
+                        entry.id
+                    );
 
-
-                        if (row.length) {
-
-                            row.find(
-                                '.contact-status'
-                            ).text('read');
-
-                        }
-                    }
+                    $('#contactModal').data(
+                        'contact-status',
+                        currentStatus
+                    );
 
 
                     /*
@@ -934,37 +725,19 @@ jQuery(document).ready(function ($) {
                     |--------------------------------------------------------------------------
                     */
 
-                    $('#contactModal')
-                        .fadeIn(200);
+                    $('#contactModal').fadeIn(200);
 
                 },
 
+                error: function (xhr, status, error) {
 
-                error: function (
-                    xhr,
-                    status,
-                    error
-                ) {
+                    console.error('VIEW AJAX ERROR:', error);
 
-                    console.error(
-                        'VIEW AJAX ERROR:',
-                        error
-                    );
+                    console.error('HTTP STATUS:', xhr.status);
 
-                    console.error(
-                        'HTTP STATUS:',
-                        xhr.status
-                    );
+                    console.error('RESPONSE:', xhr.responseText);
 
-                    console.error(
-                        'RESPONSE:',
-                        xhr.responseText
-                    );
-
-
-                    alert(
-                        'Unable to load contact entry.'
-                    );
+                    alert('Unable to load contact entry.');
 
                 }
 
@@ -989,8 +762,11 @@ jQuery(document).ready(function ($) {
 
             e.stopPropagation();
 
-            $('#contactModal')
-                .fadeOut(200);
+            // UPDATE STATUS BEFORE CLOSING
+
+            updateContactStatusOnClose();
+
+            $('#contactModal').fadeOut(200);
 
         }
     );
@@ -1007,19 +783,65 @@ jQuery(document).ready(function ($) {
         '#contactModal',
         function (e) {
 
-            if (
-                $(e.target).is(
-                    '#contactModal'
-                )
-            ) {
+            if ($(e.target).is('#contactModal')) {
 
-                $('#contactModal')
-                    .fadeOut(200);
+                // UPDATE STATUS BEFORE CLOSING
+
+                updateContactStatusOnClose();
+
+                $('#contactModal').fadeOut(200);
 
             }
 
         }
     );
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | UPDATE CONTACT STATUS WHEN POPUP CLOSES
+    |--------------------------------------------------------------------------
+    */
+
+    function updateContactStatusOnClose() {
+
+        const modal = $('#contactModal');
+
+        const contactId = modal.data('contact-id');
+
+        const status = String(
+            modal.data('contact-status') || 'read'
+        ).toLowerCase().trim();
+
+        if (!contactId) {
+            return;
+        }
+
+        const row = $(
+            '#contactEntriesBody tr[data-contact-id="' +
+            contactId +
+            '"]'
+        );
+
+        if (row.length) {
+
+            const statusClass = status === 'read'
+                ? 'read'
+                : 'new';
+
+            row.find('.contact-status')
+                .removeClass('new read')
+                .addClass(statusClass)
+                .text(status.toUpperCase());
+
+        }
+
+        // CLEAR STORED DATA
+
+        modal.removeData('contact-id');
+        modal.removeData('contact-status');
+
+    }
 
 
     /*
@@ -1042,10 +864,7 @@ jQuery(document).ready(function ($) {
 
     function loadNewsletterSubscribers() {
 
-        const search = $('#newsletterSearch')
-            .val()
-            .trim();
-
+        const search = $('#newsletterSearch').val().trim();
 
         $.ajax({
 
@@ -1058,7 +877,6 @@ jQuery(document).ready(function ($) {
             data: {
                 search: search
             },
-
 
             beforeSend: function () {
 
@@ -1073,7 +891,6 @@ jQuery(document).ready(function ($) {
 
             },
 
-
             success: function (response) {
 
                 console.log(
@@ -1081,51 +898,33 @@ jQuery(document).ready(function ($) {
                     response
                 );
 
-
-                if (
-                    !response ||
-                    !response.success
-                ) {
+                if (!response || !response.success) {
 
                     $('#newsletterSubscribersBody').html(`
                         <tr>
                             <td colspan="6"
                                 style="text-align:center;padding:25px;">
                                 ${
-                                    response &&
-                                    response.message
-                                        ? escapeNewsletterHtml(
-                                            response.message
-                                        )
+                                    response && response.message
+                                        ? escapeNewsletterHtml(response.message)
                                         : 'Unable to load newsletter subscribers.'
                                 }
                             </td>
                         </tr>
                     `);
 
-                    $('#newsletterResultCount')
-                        .text('0');
+                    $('#newsletterResultCount').text('0');
 
                     return;
                 }
 
+                renderNewsletterSubscribers(response.subscribers);
 
-                renderNewsletterSubscribers(
-                    response.subscribers
-                );
-
-
-                $('#newsletterResultCount')
-                    .text(response.count);
+                $('#newsletterResultCount').text(response.count);
 
             },
 
-
-            error: function (
-                xhr,
-                status,
-                error
-            ) {
+            error: function (xhr, status, error) {
 
                 console.error(
                     'Newsletter Subscribers AJAX Error:',
@@ -1137,7 +936,6 @@ jQuery(document).ready(function ($) {
                     xhr.responseText
                 );
 
-
                 $('#newsletterSubscribersBody').html(`
                     <tr>
                         <td colspan="6"
@@ -1147,9 +945,7 @@ jQuery(document).ready(function ($) {
                     </tr>
                 `);
 
-
-                $('#newsletterResultCount')
-                    .text('0');
+                $('#newsletterResultCount').text('0');
 
             }
 
@@ -1164,21 +960,13 @@ jQuery(document).ready(function ($) {
     |--------------------------------------------------------------------------
     */
 
-    function renderNewsletterSubscribers(
-        subscribers
-    ) {
+    function renderNewsletterSubscribers(subscribers) {
 
-        const tbody =
-            $('#newsletterSubscribersBody');
-
+        const tbody = $('#newsletterSubscribersBody');
 
         tbody.empty();
 
-
-        if (
-            !Array.isArray(subscribers) ||
-            subscribers.length === 0
-        ) {
+        if (!Array.isArray(subscribers) || subscribers.length === 0) {
 
             tbody.html(`
                 <tr>
@@ -1192,89 +980,75 @@ jQuery(document).ready(function ($) {
             return;
         }
 
+        subscribers.forEach(function (subscriber) {
 
-        subscribers.forEach(
-            function (subscriber) {
+            const date = String(
+                subscriber.created_at || ''
+            ).substring(0, 19);
 
-                const date =
-                    String(
-                        subscriber.created_at || ''
-                    ).substring(0, 19);
+            const row = `
+                <tr data-newsletter-id="${escapeNewsletterHtml(subscriber.id)}">
 
+                    <td>
+                        ${escapeNewsletterHtml(subscriber.id)}
+                    </td>
 
-                const row = `
-                    <tr data-newsletter-id="${escapeNewsletterHtml(subscriber.id)}">
+                    <td>
+                        ${escapeNewsletterHtml(subscriber.fname || '-')}
+                    </td>
 
-                        <td>
-                            ${escapeNewsletterHtml(
-                                subscriber.id
-                            )}
-                        </td>
+                    <td>
+                        ${escapeNewsletterHtml(subscriber.lname || '-')}
+                    </td>
 
-                        <td>
-                            ${escapeNewsletterHtml(
-                                subscriber.fname || '-'
-                            )}
-                        </td>
+                    <td>
+                        ${escapeNewsletterHtml(subscriber.email || '-')}
+                    </td>
 
-                        <td>
-                            ${escapeNewsletterHtml(
-                                subscriber.lname || '-'
-                            )}
-                        </td>
+                    <td>
+                        <select
+                            class="newsletter-status-select"
+                            data-newsletter-id="${escapeNewsletterHtml(subscriber.id)}"
+                            data-previous-value="${escapeNewsletterHtml(
+                                subscriber.status || 'new'
+                            )}"
+                        >
 
-                        <td>
-                            ${escapeNewsletterHtml(
-                                subscriber.email || '-'
-                            )}
-                        </td>
-
-                        <td>
-                            <select
-                                class="newsletter-status-select"
-                                data-newsletter-id="${escapeNewsletterHtml(subscriber.id)}"
-                                data-previous-value="${escapeNewsletterHtml(
-                                    subscriber.status || 'new'
-                                )}"
+                            <option
+                                value="new"
+                                ${
+                                    String(subscriber.status || 'new').toLowerCase() === 'new'
+                                        ? 'selected'
+                                        : ''
+                                }
                             >
-                                <option
-                                    value="new"
-                                    ${
-                                        String(subscriber.status || 'new').toLowerCase() === 'new'
-                                            ? 'selected'
-                                            : ''
-                                    }
-                                >
-                                    New
-                                </option>
+                                New
+                            </option>
 
-                                <option
-                                    value="contacted"
-                                    ${
-                                        String(subscriber.status || 'new').toLowerCase() === 'contacted'
-                                            ? 'selected'
-                                            : ''
-                                    }
-                                >
-                                    Contacted
-                                </option>
-                            </select>
-                        </td>
+                            <option
+                                value="contacted"
+                                ${
+                                    String(subscriber.status || 'new').toLowerCase() === 'contacted'
+                                        ? 'selected'
+                                        : ''
+                                }
+                            >
+                                Contacted
+                            </option>
 
-                        <td>
-                            ${escapeNewsletterHtml(
-                                date || '-'
-                            )}
-                        </td>
+                        </select>
+                    </td>
 
-                    </tr>
-                `;
+                    <td>
+                        ${escapeNewsletterHtml(date || '-')}
+                    </td>
 
+                </tr>
+            `;
 
-                tbody.append(row);
+            tbody.append(row);
 
-            }
-        );
+        });
 
     }
 
@@ -1307,35 +1081,23 @@ jQuery(document).ready(function ($) {
 
             const select = $(this);
 
-            const subscriberId =
-                select.data('newsletter-id');
+            const subscriberId = select.data('newsletter-id');
 
-            const newStatus =
-                String(select.val() || 'new')
-                    .toLowerCase();
+            const newStatus = String(
+                select.val() || 'new'
+            ).toLowerCase();
 
             const previousStatus =
-                select.attr('data-previous-value') ||
-                'new';
+                select.attr('data-previous-value') || 'new';
 
-
-            if (
-                !['new', 'contacted'].includes(
-                    newStatus
-                )
-            ) {
+            if (!['new', 'contacted'].includes(newStatus)) {
 
                 select.val(previousStatus);
 
                 return;
             }
 
-
-            select.prop(
-                'disabled',
-                true
-            );
-
+            select.prop('disabled', true);
 
             $.ajax({
 
@@ -1351,21 +1113,14 @@ jQuery(document).ready(function ($) {
                     status: newStatus
                 },
 
-
                 success: function (response) {
 
-                    if (
-                        !response ||
-                        !response.success
-                    ) {
+                    if (!response || !response.success) {
 
-                        select.val(
-                            previousStatus
-                        );
+                        select.val(previousStatus);
 
                         alert(
-                            response &&
-                            response.message
+                            response && response.message
                                 ? response.message
                                 : 'Unable to update subscriber status.'
                         );
@@ -1373,12 +1128,10 @@ jQuery(document).ready(function ($) {
                         return;
                     }
 
-
                     select.attr(
                         'data-previous-value',
                         newStatus
                     );
-
 
                     console.log(
                         'Newsletter subscriber status updated:',
@@ -1388,12 +1141,7 @@ jQuery(document).ready(function ($) {
 
                 },
 
-
-                error: function (
-                    xhr,
-                    status,
-                    error
-                ) {
+                error: function (xhr, status, error) {
 
                     console.error(
                         'Newsletter status update error:',
@@ -1405,11 +1153,7 @@ jQuery(document).ready(function ($) {
                         xhr.responseText
                     );
 
-
-                    select.val(
-                        previousStatus
-                    );
-
+                    select.val(previousStatus);
 
                     alert(
                         'Unable to update subscriber status. Please try again.'
@@ -1417,13 +1161,9 @@ jQuery(document).ready(function ($) {
 
                 },
 
-
                 complete: function () {
 
-                    select.prop(
-                        'disabled',
-                        false
-                    );
+                    select.prop('disabled', false);
 
                 }
 
@@ -1444,20 +1184,16 @@ jQuery(document).ready(function ($) {
         '#newsletterSearch',
         function () {
 
-            clearTimeout(
-                newsletterSearchTimer
+            clearTimeout(newsletterSearchTimer);
+
+            newsletterSearchTimer = setTimeout(
+                function () {
+
+                    loadNewsletterSubscribers();
+
+                },
+                300
             );
-
-
-            newsletterSearchTimer =
-                setTimeout(
-                    function () {
-
-                        loadNewsletterSubscribers();
-
-                    },
-                    300
-                );
 
         }
     );
@@ -1476,10 +1212,7 @@ jQuery(document).ready(function ($) {
 
             e.preventDefault();
 
-
-            $('#newsletterSearch')
-                .val('');
-
+            $('#newsletterSearch').val('');
 
             loadNewsletterSubscribers();
 
@@ -1508,88 +1241,60 @@ document.addEventListener(
     'change',
     async function (event) {
 
-        const select =
-            event.target.closest(
-                '.crp-followup-status'
-            );
-
+        const select = event.target.closest(
+            '.crp-followup-status'
+        );
 
         if (!select) {
             return;
         }
 
+        const userId = select.dataset.userId;
 
-        const userId =
-            select.dataset.userId;
-
-
-        const newStatus =
-            select.value;
-
+        const newStatus = select.value;
 
         const previousStatus =
-            select.dataset.previousValue ||
-            'New';
-
+            select.dataset.previousValue || 'New';
 
         select.disabled = true;
 
-
         try {
 
-            const response =
-                await fetch(
-                    pricingLeadsApiUrl + '/update-follow-up',
-                    {
-                        method: 'POST',
+            const response = await fetch(
+                pricingLeadsApiUrl + '/update-follow-up',
+                {
+                    method: 'POST',
 
-                        headers: {
-                            'Content-Type':
-                                'application/json',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
 
-                            'Accept':
-                                'application/json'
-                        },
+                    body: JSON.stringify({
 
-                        body: JSON.stringify({
-                            user_id:
-                                parseInt(
-                                    userId,
-                                    10
-                                ),
+                        user_id: parseInt(userId, 10),
 
-                            follow_up_status:
-                                newStatus
-                        })
-                    }
-                );
+                        follow_up_status: newStatus
 
+                    })
+                }
+            );
 
-            const data =
-                await response.json();
+            const data = await response.json();
 
-
-            if (
-                !response.ok ||
-                !data.success
-            ) {
+            if (!response.ok || !data.success) {
 
                 throw new Error(
-                    data.message ||
-                    'Unable to save status.'
+                    data.message || 'Unable to save status.'
                 );
 
             }
 
-
-            select.dataset.previousValue =
-                newStatus;
-
+            select.dataset.previousValue = newStatus;
 
             console.log(
                 'Follow-up status saved successfully.'
             );
-
 
         } catch (error) {
 
@@ -1598,15 +1303,11 @@ document.addEventListener(
                 error
             );
 
-
-            select.value =
-                previousStatus;
-
+            select.value = previousStatus;
 
             alert(
-                'Unable to save follow-up status. Please try again.'
+                'Unable to save status. Please try again.'
             );
-
 
         } finally {
 
