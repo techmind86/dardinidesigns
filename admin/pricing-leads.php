@@ -941,10 +941,8 @@ if (!$result) {
 
         .contact-status {
             display: inline-block;
-            padding: 4px 9px;
-            border-radius: 4px;
-            background: #fff3cd;
-            color: #856404;
+            padding: 5px 10px;
+            border-radius: 20px;
             font-size: 11px;
             font-weight: 600;
             text-transform: uppercase;
@@ -1106,13 +1104,13 @@ if (!$result) {
         }
 
         .contact-status.new {
-            background: #fff3cd;
-            color: #856404;
+            background: #dbeafe;
+            color: #1d4ed8;
         }
 
         .contact-status.read {
-            background: #dbeafe;
-            color: #1e40af;
+            background: #dcfce7;
+            color: #15803d;
         }
 
         @media (max-width: 1200px) {
@@ -1163,7 +1161,6 @@ if (!$result) {
 
 
         <div id="pricing-leads-tab" class="lead-tab-content active">
-            <!-- edited by sonia -->new code added<!-- edited by sonia -->
         <?php
 
         // Calculate stats
@@ -1564,7 +1561,15 @@ if (!$result) {
                                     </td>
 
                                     <td>
-                                        <?php echo htmlspecialchars($row['status']); ?>
+                                        <?php
+                                        $contactStatus = strtolower(trim($row['status'] ?? 'new'));
+                                        $contactStatusClass = in_array($contactStatus, ['new', 'read'], true)
+                                            ? $contactStatus
+                                            : 'new';
+                                        ?>
+                                        <span class="contact-status <?php echo htmlspecialchars($contactStatusClass, ENT_QUOTES, 'UTF-8'); ?>">
+                                            <?php echo htmlspecialchars($contactStatus, ENT_QUOTES, 'UTF-8'); ?>
+                                        </span>
                                     </td>
 
                                     <td>
